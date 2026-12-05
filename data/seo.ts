@@ -101,6 +101,14 @@ const address = {
   addressCountry: "IN",
 };
 
+const LOGO_URL = `${SITE_URL}/apple-icon`;
+
+const geo = {
+  "@type": "GeoCoordinates",
+  latitude: 22.5726,
+  longitude: 88.3639,
+};
+
 const areaServed = [
   { "@type": "City", name: "Kolkata" },
   { "@type": "State", name: "West Bengal" },
@@ -148,9 +156,34 @@ export const jsonLd = {
       image: `${SITE_URL}/opengraph-image`,
       description:
         "Full stack web development, AI/LLM application development, RAG pipelines, REST APIs and DevOps services from Kolkata, India for clients worldwide (remote).",
+      logo: LOGO_URL,
       email: personalInfo.email,
       address,
+      geo,
       areaServed,
+      priceRange: "$$",
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+        ],
+        opens: "10:00",
+        closes: "20:00",
+      },
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "sales",
+        email: personalInfo.email,
+        url: `${SITE_URL}/#contact`,
+        availableLanguage: ["English", "Hindi", "Bengali"],
+        areaServed: "Worldwide",
+      },
+      sameAs,
       founder: { "@id": `${SITE_URL}/#person` },
       knowsAbout,
       serviceType: [
