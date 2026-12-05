@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { caseStudySlugFor } from "@/data/case-studies";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -99,7 +101,15 @@ function FreelanceModal({
             ))}
           </div>
 
-          <div className="mt-5">
+          <div className="mt-5 flex flex-col gap-2">
+            {caseStudySlugFor(project.id) && (
+              <Link
+                href={`/projects/${caseStudySlugFor(project.id)}`}
+                className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] py-2 text-sm font-medium text-emerald-400 transition-all hover:bg-emerald-500/[0.12]"
+              >
+                Read Case Study
+              </Link>
+            )}
             <a
               href={project.liveUrl}
               target="_blank"
@@ -213,6 +223,15 @@ export function Freelance() {
                             </span>
                           )}
                         </div>
+                        {caseStudySlugFor(project.id) && (
+                          <Link
+                            href={`/projects/${caseStudySlugFor(project.id)}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-emerald-400/90 transition-colors hover:text-emerald-400"
+                          >
+                            Read case study <ChevronRight className="h-3 w-3" />
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </GradientBorder>

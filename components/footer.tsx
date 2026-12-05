@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Heart, Terminal } from "lucide-react";
 import { personalInfo, navItems } from "@/data/portfolio-data";
 import { GithubIcon, LinkedinIcon, TwitterIcon } from "@/components/ui/social-icons";
@@ -42,12 +43,18 @@ export function Footer() {
               {navItems.map(({ label, href }) => (
                 <a
                   key={href}
-                  href={href}
+                  href={`/${href}`}
                   className="text-sm text-muted-foreground/60 transition-colors hover:text-foreground"
                 >
                   {label}
                 </a>
               ))}
+              <Link
+                href="/projects"
+                className="text-sm text-muted-foreground/60 transition-colors hover:text-foreground"
+              >
+                Case Studies
+              </Link>
             </div>
           </div>
 

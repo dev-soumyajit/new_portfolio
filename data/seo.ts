@@ -116,6 +116,7 @@ const areaServed = [
   { "@type": "Place", name: "Worldwide" },
 ];
 
+/** Site-wide entities, rendered on every page. */
 export const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -196,6 +197,13 @@ export const jsonLd = {
         "DevOps & Cloud Deployment",
       ],
     },
+  ],
+};
+
+/** Entities that describe the home page only (its FAQ is visible there). */
+export const homeJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
     {
       "@type": "ProfilePage",
       "@id": `${SITE_URL}/#profilepage`,

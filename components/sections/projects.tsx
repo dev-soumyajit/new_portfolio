@@ -11,7 +11,9 @@ import {
   ChevronRight,
   ArrowUpRight,
 } from "lucide-react";
+import Link from "next/link";
 import { projects, type Project } from "@/data/portfolio-data";
+import { caseStudySlugFor } from "@/data/case-studies";
 import { SectionReveal } from "@/components/ui/section-reveal";
 import { Badge } from "@/components/ui/badge";
 import { TiltCard } from "@/components/ui/tilt-card";
@@ -108,7 +110,15 @@ function ProjectModal({
           </div>
 
           {/* Actions */}
-          <div className="mt-5 flex gap-2">
+          <div className="mt-5 flex flex-wrap gap-2">
+            {caseStudySlugFor(project.id) && (
+              <Link
+                href={`/projects/${caseStudySlugFor(project.id)}`}
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-primary/30 bg-primary/[0.06] py-2 text-sm font-medium text-primary transition-all hover:bg-primary/[0.12]"
+              >
+                Case Study <ArrowUpRight className="h-3 w-3" />
+              </Link>
+            )}
             {project.liveUrl && (
               <a
                 href={project.liveUrl}
@@ -232,6 +242,15 @@ export function Projects() {
                             </span>
                           )}
                         </div>
+                        {caseStudySlugFor(project.id) && (
+                          <Link
+                            href={`/projects/${caseStudySlugFor(project.id)}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-primary/90 transition-colors hover:text-primary"
+                          >
+                            Read case study <ChevronRight className="h-3 w-3" />
+                          </Link>
+                        )}
                       </div>
                     </div>
                   </GradientBorder>

@@ -14,10 +14,16 @@ import { Freelance } from "@/components/sections/freelance";
 import { AiInnovation } from "@/components/sections/ai-innovation";
 import { Faq } from "@/components/sections/faq";
 import { Contact } from "@/components/sections/contact";
+import { homeJsonLd } from "@/data/seo";
+import { serializeJsonLd } from "@/lib/json-ld";
 
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(homeJsonLd) }}
+      />
       <ScrollProgress />
       <GlowCursor />
       <AnimatedBackground />
