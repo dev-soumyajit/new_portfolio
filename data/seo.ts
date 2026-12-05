@@ -6,7 +6,7 @@ export const SEO_TITLE =
   "Soumyajit Khan | Full Stack Developer & AI Engineer in Kolkata, India";
 
 export const SEO_DESCRIPTION =
-  "Soumyajit Khan is a Kolkata-based Full Stack Developer and AI Engineer building scalable web apps, AI/LLM products, RAG pipelines and REST APIs with Next.js, React, Node.js, Python and Docker. Available for freelance and full-time work in Kolkata, West Bengal and remote across India.";
+  "Soumyajit Khan is a Kolkata-based Full Stack Developer and AI Engineer building scalable web apps, AI/LLM products, RAG pipelines and REST APIs with Next.js, React, Node.js, Python and Docker. Available for freelance, contract and full-time work in Kolkata and remotely with clients worldwide.";
 
 export const SEO_KEYWORDS = [
   // Brand
@@ -36,6 +36,13 @@ export const SEO_KEYWORDS = [
   "AI engineer West Bengal",
   "full stack developer India",
   "AI engineer India",
+  // Global / remote
+  "remote full stack developer",
+  "hire remote full stack developer",
+  "freelance AI engineer",
+  "hire AI engineer remote",
+  "freelance Next.js developer",
+  "offshore developer India",
   // Skills
   "Full Stack Developer",
   "AI Engineer",
@@ -61,7 +68,12 @@ export const faqs = [
   {
     question: "Do you take freelance web development projects in Kolkata?",
     answer:
-      "Yes. Soumyajit takes freelance projects for startups and businesses in Kolkata, West Bengal and across India, including websites, SaaS products, e-commerce platforms, dashboards, REST APIs and AI integrations. He also works remotely with international clients.",
+      "Yes. Soumyajit takes freelance projects for startups and businesses in Kolkata and across India, including websites, SaaS products, e-commerce platforms, dashboards, REST APIs and AI integrations.",
+  },
+  {
+    question: "Do you work remotely with international clients?",
+    answer:
+      "Yes. Soumyajit works remotely with clients anywhere in the world, including the USA, UK, Europe, the Middle East and Australia. He has delivered production projects for international clients such as NumberDepot Inc. and adjusts to your time zone for meetings and updates.",
   },
   {
     question: "What technologies does Soumyajit Khan work with?",
@@ -93,6 +105,7 @@ const areaServed = [
   { "@type": "City", name: "Kolkata" },
   { "@type": "State", name: "West Bengal" },
   { "@type": "Country", name: "India" },
+  { "@type": "Place", name: "Worldwide" },
 ];
 
 export const jsonLd = {
@@ -134,7 +147,7 @@ export const jsonLd = {
       url: SITE_URL,
       image: `${SITE_URL}/opengraph-image`,
       description:
-        "Full stack web development, AI/LLM application development, RAG pipelines, REST APIs and DevOps services in Kolkata, West Bengal and remote across India.",
+        "Full stack web development, AI/LLM application development, RAG pipelines, REST APIs and DevOps services from Kolkata, India for clients worldwide (remote).",
       email: personalInfo.email,
       address,
       areaServed,

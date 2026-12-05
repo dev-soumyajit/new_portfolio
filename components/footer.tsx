@@ -29,7 +29,7 @@ export function Footer() {
             </p>
             <p className="mt-3 max-w-xs text-xs text-muted-foreground/50 leading-relaxed">
               Full Stack Developer &amp; AI Engineer based in Kolkata, West Bengal,
-              India. Available for freelance and remote projects.
+              India. Available for freelance and remote projects worldwide.
             </p>
           </div>
 
