@@ -1,6 +1,13 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import {
+  SITE_URL,
+  SEO_TITLE,
+  SEO_DESCRIPTION,
+  SEO_KEYWORDS,
+  jsonLd,
+} from "@/data/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,47 +20,45 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#1a1714",
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.devsoumyajit.in"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
   },
-  title: "Soumyajit Khan — Full Stack Developer & AI Engineer",
-  description:
-    "Results-driven Full Stack Developer building scalable AI-powered web applications, REST APIs, and backend systems. Skilled in Next.js, React, Node.js, LangChain, Docker, and modern DevOps workflows.",
+  title: {
+    default: SEO_TITLE,
+    template: "%s | Soumyajit Khan",
+  },
+  description: SEO_DESCRIPTION,
+  applicationName: "Soumyajit Khan Portfolio",
   icons: {
     icon: "/favicon.svg",
   },
-  keywords: [
-    "Soumyajit Khan",
-    "Full Stack Developer",
-    "AI Engineer",
-    "MERN Stack",
-    "Next.js",
-    "React",
-    "Node.js",
-    "LangChain",
-    "RAG",
-    "Docker",
-    "DevOps",
-    "Portfolio",
-  ],
-  authors: [{ name: "Soumyajit Khan" }],
+  keywords: SEO_KEYWORDS,
+  authors: [{ name: "Soumyajit Khan", url: SITE_URL }],
   creator: "Soumyajit Khan",
+  publisher: "Soumyajit Khan",
+  category: "technology",
   openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: "https://www.devsoumyajit.in",
-    title: "Soumyajit Khan — Full Stack Developer & AI Engineer",
+    type: "profile",
+    locale: "en_IN",
+    url: SITE_URL,
+    title: SEO_TITLE,
     description:
-      "Building scalable AI-powered web applications and backend systems.",
+      "Kolkata-based Full Stack Developer & AI Engineer building scalable web apps, LLM products and RAG pipelines.",
     siteName: "Soumyajit Khan",
+    firstName: "Soumyajit",
+    lastName: "Khan",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Soumyajit Khan — Full Stack Developer & AI Engineer",
+    title: SEO_TITLE,
     description:
-      "Building scalable AI-powered web applications and backend systems.",
+      "Kolkata-based Full Stack Developer & AI Engineer building scalable web apps, LLM products and RAG pipelines.",
   },
   robots: {
     index: true,
@@ -66,14 +71,12 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Soumyajit Khan",
-  alternateName: "Soumyajit Khan Portfolio",
-  url: "https://www.devsoumyajit.in",
+  other: {
+    "geo.region": "IN-WB",
+    "geo.placename": "Kolkata",
+    "geo.position": "22.5726;88.3639",
+    ICBM: "22.5726, 88.3639",
+  },
 };
 
 export default function RootLayout({
@@ -83,13 +86,15 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${geistSans.variable} ${geistMono.variable} dark h-full antialiased`}
     >
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, String.raw`\u003c`),
+          }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">

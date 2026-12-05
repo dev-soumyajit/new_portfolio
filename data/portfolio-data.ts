@@ -19,7 +19,7 @@ export const personalInfo = {
   email: "reach@devsoumyajit.in",
   tagline: "Building scalable AI-powered web applications and backend systems.",
   about:
-    "Results-driven Full Stack Developer with production experience building scalable web applications, REST APIs, AI-powered systems, and backend architectures. Skilled in Next.js, React, Node.js, MongoDB, LangChain, RAG pipelines, Docker, CI/CD, and modern DevOps workflows. Passionate about applied AI systems, performance optimization, and real-world product engineering.",
+    "Results-driven Full Stack Developer and AI Engineer based in Kolkata, India, with production experience building scalable web applications, REST APIs, AI-powered systems, and backend architectures. Skilled in Next.js, React, Node.js, MongoDB, LangChain, RAG pipelines, Docker, CI/CD, and modern DevOps workflows. Passionate about applied AI systems, performance optimization, and real-world product engineering.",
   social: {
     github: "https://github.com/dev-soumyajit",
     linkedin: "https://www.linkedin.com/in/soumyajit-khan-48517a22a/",

@@ -27,6 +27,10 @@ export function Footer() {
             <p className="mt-3 max-w-xs text-sm text-muted-foreground/60 leading-relaxed">
               {personalInfo.tagline}
             </p>
+            <p className="mt-3 max-w-xs text-xs text-muted-foreground/50 leading-relaxed">
+              Full Stack Developer &amp; AI Engineer based in Kolkata, West Bengal,
+              India. Available for freelance and remote projects.
+            </p>
           </div>
 
           {/* Nav links */}

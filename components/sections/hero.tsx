@@ -110,6 +110,10 @@ export function Hero() {
             className="mt-6 flex items-center justify-center gap-3"
           >
             <div className="h-px w-12 bg-gradient-to-r from-transparent to-primary/40" />
+            <span className="sr-only">
+              Full Stack Developer, AI Engineer, MERN Stack Developer and Backend
+              Architect based in Kolkata, India.
+            </span>
             <TypingAnimation
               words={[
                 "Full Stack Developer",
@@ -141,8 +145,10 @@ export function Hero() {
           animate="visible"
           className="mt-3 flex items-center justify-center gap-2 text-sm text-muted-foreground/60"
         >
-          <MapPin className="h-3.5 w-3.5" />
-          {personalInfo.location}
+          <MapPin className="h-3.5 w-3.5 shrink-0" />
+          <h2 className="font-normal">
+            Full Stack Developer &amp; AI Engineer in {personalInfo.location}
+          </h2>
         </motion.div>
 
         {/* CTAs */}
