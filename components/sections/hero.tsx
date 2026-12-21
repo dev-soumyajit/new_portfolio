@@ -1,7 +1,10 @@
 "use client";
 
+import { useRef } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, MapPin, Terminal } from "lucide-react";
+import { ArrowDown, MapPin, Terminal, SquareTerminal } from "lucide-react";
+import { gsap, useGSAP, MOTION_OK, hasFinePointer } from "@/lib/gsap";
+import { openTerminal } from "@/lib/terminal-events";
 import { personalInfo } from "@/data/portfolio-data";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { TypingAnimation } from "@/components/ui/typing-animation";
@@ -16,28 +19,127 @@ const line = {
   }),
 };
 
-const charVariants = {
-  hidden: { y: "110%", rotateX: -80 },
-  visible: (i: number) => ({
-    y: "0%",
-    rotateX: 0,
-    transition: {
-      delay: 0.6 + i * 0.03,
-      duration: 0.6,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  }),
-};
-
 const nameChars = "Soumyajit Khan".split("");
 
 export function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const nameRef = useRef<HTMLHeadingElement>(null);
+
+  useGSAP(
+    () => {
+      const chars = gsap.utils.toArray<HTMLElement>("[data-char]");
+      const mask = nameRef.current?.querySelector<HTMLElement>("[data-name-mask]");
+      // The mask clips letters during the intro; lift it afterwards so the
+      // magnify effect can grow letters past the line box.
+      const unmask = () => mask && gsap.set(mask, { overflow: "visible" });
+      const mm = gsap.matchMedia();
+
+      // Reduced motion: just show the name.
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        // y must be reset too: GSAP reads the SSR inline translateY(110%) as y px.
+        gsap.set(chars, { y: 0, yPercent: 0, rotateX: 0 });
+        unmask();
+      });
+
+      mm.add(MOTION_OK, () => {
+        // 1. Intro: letters flip up one by one.
+        gsap.fromTo(
+          chars,
+          { y: 0, yPercent: 110, rotateX: -80 },
+          {
+            yPercent: 0,
+            rotateX: 0,
+            duration: 0.8,
+            ease: "expo.out",
+            stagger: 0.035,
+            delay: 0.5,
+            onComplete: unmask,
+          }
+        );
+
+        // 2. Hero content drifts up and fades as you scroll away.
+        gsap.to("[data-hero-content]", {
+          yPercent: -12,
+          autoAlpha: 0.15,
+          ease: "none",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top top",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+
+        if (!hasFinePointer()) return;
+
+        // 3. Dock-style magnify: letters lift and grow near the cursor.
+        const name = nameRef.current!;
+        const movers = chars.map((el) => ({
+          el,
+          y: gsap.quickTo(el, "y", { duration: 0.4, ease: "power3.out" }),
+          // quickTo needs individual properties, not the "scale" shorthand.
+          scaleX: gsap.quickTo(el, "scaleX", { duration: 0.4, ease: "power3.out" }),
+          scaleY: gsap.quickTo(el, "scaleY", { duration: 0.4, ease: "power3.out" }),
+        }));
+        const setScale = (m: (typeof movers)[number], v: number) => {
+          m.scaleX(v);
+          m.scaleY(v);
+        };
+
+        // 4. Background layers follow the mouse at different depths.
+        const layers = gsap.utils.toArray<HTMLElement>("[data-depth]").map((el) => ({
+          depth: Number(el.dataset.depth),
+          x: gsap.quickTo(el, "x", { duration: 1.2, ease: "power2.out" }),
+          y: gsap.quickTo(el, "y", { duration: 1.2, ease: "power2.out" }),
+        }));
+
+        const onMove = (e: PointerEvent) => {
+          const rect = name.getBoundingClientRect();
+          const radius = Math.max(140, rect.height * 1.6);
+          for (const m of movers) {
+            const cx = rect.left + m.el.offsetLeft + m.el.offsetWidth / 2;
+            const cy = rect.top + rect.height / 2;
+            const dist = Math.hypot(e.clientX - cx, (e.clientY - cy) * 1.4);
+            const t = Math.max(0, 1 - dist / radius);
+            const ease = t * t * (3 - 2 * t);
+            m.y(-ease * rect.height * 0.18);
+            setScale(m, 1 + ease * 0.28);
+          }
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          for (const l of layers) {
+            l.x(nx * l.depth);
+            l.y(ny * l.depth);
+          }
+        };
+        const onLeave = () =>
+          movers.forEach((m) => {
+            m.y(0);
+            setScale(m, 1);
+          });
+
+        const section = sectionRef.current!;
+        section.addEventListener("pointermove", onMove);
+        section.addEventListener("pointerleave", onLeave);
+        return () => {
+          section.removeEventListener("pointermove", onMove);
+          section.removeEventListener("pointerleave", onLeave);
+        };
+      });
+    },
+    { scope: sectionRef }
+  );
+
   return (
-    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-24 sm:px-6 sm:pt-28">
+    <section
+      ref={sectionRef}
+      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 pt-24 sm:px-6 sm:pt-28"
+    >
       <FloatingIcons />
 
       {/* Aurora blobs */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div data-depth="60" className="absolute -inset-16">
         <div
           className="absolute left-[15%] top-[10%] h-[250px] w-[300px] rounded-full blur-[100px] sm:h-[500px] sm:w-[700px] sm:blur-[140px]"
           style={{
@@ -59,10 +161,15 @@ export function Hero() {
             animation: "aurora-3 12s ease-in-out infinite",
           }}
         />
+        </div>
       </div>
 
       {/* Grid overlay */}
-      <div className="grid-bg absolute inset-0 opacity-40" aria-hidden="true" />
+      <div
+        data-depth="-18"
+        className="grid-bg absolute -inset-8 opacity-40"
+        aria-hidden="true"
+      />
 
       {/* Radial fade edges */}
       <div
@@ -73,7 +180,7 @@ export function Hero() {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 mx-auto max-w-5xl">
+      <div data-hero-content className="relative z-10 mx-auto max-w-5xl">
         {/* Name — character reveal */}
         <div className="text-center">
           <motion.p
@@ -86,20 +193,21 @@ export function Hero() {
             Hello World, I&apos;m
           </motion.p>
 
-          <h1 className="overflow-hidden whitespace-nowrap text-[2rem] font-bold leading-[1.1] tracking-tight min-[375px]:text-[2.5rem] sm:text-6xl md:text-8xl lg:text-9xl">
-            {nameChars.map((char, i) => (
-              <motion.span
-                key={i}
-                custom={i}
-                variants={charVariants}
-                initial="hidden"
-                animate="visible"
-                className="inline-block gradient-text"
-                style={{ transformOrigin: "bottom" }}
-              >
-                {char === " " ? "\u00A0" : char}
-              </motion.span>
-            ))}
+          <h1
+            ref={nameRef}
+            className="whitespace-nowrap py-[0.12em] [perspective:600px] text-[2rem] font-bold leading-[1.1] tracking-tight min-[375px]:text-[2.5rem] sm:text-6xl md:text-8xl lg:text-9xl">
+            <span data-name-mask className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+              {nameChars.map((char, i) => (
+                <span
+                  key={i}
+                  data-char
+                  className="inline-block origin-bottom gradient-text will-change-transform"
+                  style={{ transform: "translateY(110%)" }}
+                >
+                  {char === " " ? "\u00A0" : char}
+                </span>
+              ))}
+            </span>
           </h1>
 
           {/* Role typing line */}
@@ -200,12 +308,26 @@ export function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="group rounded-full border border-white/[0.06] bg-white/[0.02] p-3 text-muted-foreground/60 backdrop-blur-sm transition-all hover:border-primary/30 hover:text-foreground hover:shadow-[0_0_20px_rgba(200,165,80,0.07)]"
+                className="group inline-flex items-center justify-center rounded-full border border-white/[0.06] bg-white/[0.02] p-3 text-muted-foreground/60 backdrop-blur-sm transition-all hover:border-primary/30 hover:text-foreground hover:shadow-[0_0_20px_rgba(200,165,80,0.07)]"
               >
                 <Icon className="h-4 w-4 transition-transform group-hover:scale-110" />
               </a>
             </MagneticButton>
           ))}
+          <span className="mx-2 h-6 w-px bg-white/[0.08]" aria-hidden="true" />
+          <MagneticButton strength={0.2}>
+            <button
+              type="button"
+              onClick={() => openTerminal("help")}
+              className="group inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[0.04] py-2.5 pl-3 pr-3.5 font-mono text-xs text-muted-foreground transition-all hover:border-primary/40 hover:text-primary"
+            >
+              <SquareTerminal className="h-4 w-4 text-primary/80" />
+              <span>terminal</span>
+              <kbd className="hidden rounded border border-white/10 bg-white/[0.04] px-1.5 py-0.5 text-[10px] text-muted-foreground/60 sm:inline">
+                Ctrl K
+              </kbd>
+            </button>
+          </MagneticButton>
         </motion.div>
       </div>
 
@@ -214,7 +336,7 @@ export function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.5, duration: 1 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 [@media(max-height:860px)]:hidden"
       >
         <motion.div
           animate={{ y: [0, 8, 0] }}

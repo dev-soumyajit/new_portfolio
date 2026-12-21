@@ -8,6 +8,7 @@ import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
 import { BeamDivider } from "@/components/ui/beam-divider";
 import { TiltCard } from "@/components/ui/tilt-card";
+import { ScrubText } from "@/components/ui/scrub-text";
 
 const highlights = [
   {
@@ -80,9 +81,10 @@ export function About() {
                     <span className="h-1 w-1 rounded-full bg-primary" />
                     Who I Am
                   </div>
-                  <p className="text-lg leading-relaxed text-muted-foreground md:text-xl">
-                    {personalInfo.about}
-                  </p>
+                  <ScrubText
+                    text={personalInfo.about}
+                    className="text-lg leading-relaxed text-foreground/90 md:text-xl"
+                  />
                 </div>
 
                 <div className="mt-8 flex flex-wrap gap-3">

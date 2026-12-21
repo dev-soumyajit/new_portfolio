@@ -1,6 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import { motion } from "framer-motion";
+import { gsap, useGSAP, MOTION_OK } from "@/lib/gsap";
 import { Building2, Calendar, MapPin, Zap } from "lucide-react";
 import { experiences } from "@/data/portfolio-data";
 import { SectionReveal } from "@/components/ui/section-reveal";
@@ -9,6 +11,36 @@ import { Badge } from "@/components/ui/badge";
 import { BeamDivider } from "@/components/ui/beam-divider";
 
 export function Experience() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        const scrollTrigger = {
+          trigger: timelineRef.current,
+          start: "top 75%",
+          end: "bottom 55%",
+          scrub: 0.5,
+        };
+        gsap.fromTo(
+          "[data-timeline-fill]",
+          { scaleY: 0 },
+          { scaleY: 1, ease: "none", scrollTrigger }
+        );
+        gsap.fromTo(
+          "[data-timeline-head]",
+          { top: "0%" },
+          { top: "100%", ease: "none", scrollTrigger }
+        );
+      });
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        gsap.set("[data-timeline-head]", { display: "none" });
+      });
+    },
+    { scope: timelineRef }
+  );
+
   return (
     <section id="experience" className="relative py-20 px-4 sm:py-32 sm:px-6">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
@@ -36,17 +68,19 @@ export function Experience() {
 
         <BeamDivider />
 
-        <div className="relative mt-12">
+        <div ref={timelineRef} className="relative mt-12">
           {/* Glowing timeline line */}
           <div className="absolute left-5 top-0 bottom-0 w-px sm:left-8 md:left-12">
             <div className="h-full w-full bg-gradient-to-b from-primary/50 via-primary/20 to-transparent" />
-            <motion.div
-              className="absolute top-0 left-0 w-full bg-gradient-to-b from-primary to-transparent"
-              initial={{ height: "0%" }}
-              whileInView={{ height: "100%" }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.5, ease: "easeOut" }}
-              style={{ filter: "blur(3px)" }}
+            <div
+              data-timeline-fill
+              className="absolute inset-0 origin-top bg-gradient-to-b from-primary via-amber-400 to-primary/30"
+              style={{ filter: "blur(1.5px)" }}
+            />
+            <div
+              data-timeline-head
+              aria-hidden="true"
+              className="absolute left-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-amber-300 shadow-[0_0_14px_4px_rgba(220,170,80,0.55)]"
             />
           </div>
 

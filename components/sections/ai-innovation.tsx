@@ -6,6 +6,7 @@ import { aiCapabilities } from "@/data/portfolio-data";
 import { SectionReveal } from "@/components/ui/section-reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { BeamDivider } from "@/components/ui/beam-divider";
+import { RagPlayground } from "@/components/sections/rag-playground";
 
 const iconMap: Record<string, React.ElementType> = {
   brain: Brain,
@@ -131,6 +132,11 @@ export function AiInnovation() {
             })}
           </div>
         </div>
+
+        {/* Interactive retrieval demo */}
+        <SectionReveal delay={0.1}>
+          <RagPlayground />
+        </SectionReveal>
 
         {/* CTA banner */}
         <SectionReveal delay={0.3}>

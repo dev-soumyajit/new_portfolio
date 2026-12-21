@@ -14,6 +14,7 @@ import { Freelance } from "@/components/sections/freelance";
 import { AiInnovation } from "@/components/sections/ai-innovation";
 import { Faq } from "@/components/sections/faq";
 import { Contact } from "@/components/sections/contact";
+import { Terminal } from "@/components/terminal/terminal";
 import { homeJsonLd } from "@/data/seo";
 import { serializeJsonLd } from "@/lib/json-ld";
 
@@ -40,6 +41,7 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
+      <Terminal />
     </>
   );
 }
