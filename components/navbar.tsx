@@ -77,7 +77,7 @@ export function Navbar() {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: -80, opacity: 0, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 260, damping: 24 }}
-            className="fixed top-4 left-1/2 z-50 -translate-x-1/2 w-auto max-w-[calc(100vw-2rem)]"
+            className="fixed top-4 left-1/2 z-50 -translate-x-1/2 w-max max-w-[calc(100vw-2rem)]"
           >
             {/* Desktop pill */}
             <div className="hidden md:flex items-center gap-1 rounded-full border border-white/[0.08] bg-[oklch(0.14_0.006_60/75%)] px-1.5 py-1.5 shadow-xl shadow-black/20 backdrop-blur-xl">
@@ -94,7 +94,7 @@ export function Navbar() {
                 <MagneticButton key={href} strength={0.08}>
                   <button
                     onClick={() => scrollTo(href)}
-                    className={`relative rounded-full px-4 py-2 text-base font-medium transition-colors ${
+                    className={`relative whitespace-nowrap rounded-full px-2.5 py-2 text-sm font-medium transition-colors lg:px-4 lg:text-base ${
                       activeSection === href
                         ? "text-foreground"
                         : "text-muted-foreground/60 hover:text-foreground/90"
@@ -115,7 +115,7 @@ export function Navbar() {
               <MagneticButton strength={0.08}>
                 <button
                   onClick={() => scrollTo("#contact")}
-                  className="ml-1 rounded-full bg-gradient-to-r from-amber-600/90 to-amber-500/90 px-5 py-2 text-base font-medium text-white transition-opacity hover:opacity-90"
+                  className="ml-1 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-600/90 to-amber-500/90 px-4 py-2 text-sm font-medium text-white transition-opacity hover:opacity-90 lg:px-5 lg:text-base"
                 >
                   Hire Me
                 </button>
